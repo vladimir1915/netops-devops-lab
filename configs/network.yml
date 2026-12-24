@@ -1,0 +1,35 @@
+site: "BG-CORE-01"
+devices:
+  - hostname: "sw-agg-01"
+    vendor: "huawei"
+    role: "aggregation"
+    vlans:
+      - id: 100
+        name: "MGMT"
+        subnet: "10.10.0.0/24"
+      - id: 200
+        name: "CUSTOMERS_10G"
+        subnet: "10.20.0.0/24"
+    lags:
+      - name: "Eth-Trunk1"
+        mode: "lacp"
+        members:
+          - "10GE1/0/1"
+          - "10GE1/0/2"
+
+  - hostname: "sw-acc-01"
+    vendor: "nokia"
+    role: "access"
+    vlans:
+      - id: 100
+        name: "MGMT"
+        subnet: "10.10.0.0/24"
+      - id: 201
+        name: "BUSINESS_QINQ"
+        subnet: "10.21.0.0/24"
+    lags:
+      - name: "lag-1"
+        mode: "lacp"
+        members:
+          - "1/1/c1/1"
+          - "1/1/c1/2"
